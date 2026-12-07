@@ -3,7 +3,14 @@ export interface Clip { marks?: { type: string; precision: { sentences: string; 
 export type Audio = ArrayBuffer | Uint8Array | string;
 export class Speakvora {
   constructor(key: string, opts?: { base?: string; timeoutMs?: number });
-  speak(text: string, opts?: { voice?: string; lang?: string; style?: "happy" | "excited" | "sorry" | "calm" | "serious"; fast?: boolean; marks?: boolean }): Promise<Clip>;
+  /** Streaming session for the ticket route; cached and renewed. */
+  session(): Promise<{ token: string; stream_url: string; expires_at: number; chars_budget: number; [k: string]: unknown }>;
+  /** Yields PCM chunks (16-bit mono 24 kHz) as sentences finish, or {i,text,pcm_b64} events with format "events". Break out of the loop to stop generation. */
+  streamDirect(text: string, opts?: { voice?: string; lang?: string; format?: "pcm" | "events"; requestId?: string; signal?: AbortSignal; retries?: number }): AsyncGenerator<any, void, unknown>;
+  /** One request, the audio bytes in the response. */
+  speakAudio(text: string, opts?: { voice?: string; lang?: string; [k: string]: unknown }): Promise<{ data: Uint8Array; contentType: string; url: string | null; source: string | null }>;
+  speak(text: string, opts?: { voice?: string; lang?: string; fast?: boolean; marks?: boolean; stream?: boolean }): Promise<Clip>;
+  speakStream(text: string, opts?: { voice?: string; lang?: string; signal?: AbortSignal }): Promise<{ streaming: boolean; url: string | null; audioFormat: string; info: any; chunks(): AsyncGenerator<Uint8Array> }>;
   prepare(texts: string[], opts?: { voice?: string; lang?: string }): Promise<{ ready: number; queued: number; rejected: any[] }>;
   audio(text: string, opts?: object): Promise<{ clip: Clip; data: any }>;
   play(text: string, opts?: object): Promise<Clip>;

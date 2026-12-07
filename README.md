@@ -3,8 +3,8 @@
 JavaScript and Python clients for [Speakvora](https://speakvora.com): text to speech, speech to text, voice agents, a checked phrase library and one-time offline voice packs.
 
 - Site and docs: https://speakvora.com · https://speakvora.com/docs · OpenAPI: https://speakvora.com/docs/openapi.yaml
-- Base URL: `https://speakvora.com/api` · Auth: header `x-api-key` (get a free key at https://speakvora.com/dashboard)
-- Status: SDK version 0.3.0. On npm (`npm install speakvora`) and PyPI (`pip install speakvora`).
+- Base URL: `https://speakvora.com/api` · Auth: header `x-api-key` (get a free key at https://speakvora.com/account)
+- Status: SDK version 0.7.0. On npm (`npm install speakvora`) and PyPI (`pip install speakvora`).
 
 ## What Speakvora is
 
@@ -28,7 +28,7 @@ npm install speakvora
 ```js
 const { Speakvora } = require("speakvora");
 const sv = new Speakvora(process.env.SPEAKVORA_KEY);                    // keep keys on a server
-const clip = await sv.speak("Your order has shipped.", { voice: "af_heart", lang: "en" });   // { url, format, characters, ... }
+const clip = await sv.speak("Your order has shipped.", { voice: "ph_zoey", lang: "en" });   // { url, format, characters, ... }
 await sv.prepare(["Your table is ready."]);                              // get lines ready ahead of time, not billed
 const { text } = await sv.listen(fs.readFileSync("q.wav"), { format: "wav" });
 const turn = await sv.agent("ag_123", agentKey).turn({ session: "call-1", text: "What time do you close?" });
@@ -37,9 +37,22 @@ const turn = await sv.agent("ag_123", agentKey).turn({ session: "call-1", text: 
 ```python
 from speakvora import Speakvora
 sv = Speakvora(os.environ["SPEAKVORA_KEY"])
-clip = sv.speak("Your order has shipped.", voice="af_heart", lang="en")
-sv.save("Your order has shipped.", "out.mp3", voice="af_heart")   # speak and download the audio
+clip = sv.speak("Your order has shipped.", voice="ph_zoey", lang="en")
+sv.save("Your order has shipped.", "out.mp3", voice="ph_zoey")   # speak and download the audio
 print(sv.listen(open("q.wav", "rb").read(), format="wav")["text"])
+```
+
+## Fastest first audio (0.7.0)
+
+For Phonon (`ph_`) and Pocket (`pk_`) voices these make one call straight to the speech server, and fall back to the two-call route if it cannot take the request.
+
+```python
+for pcm in sv.stream_direct("Your order is ready.", voice="ph_zoey"):   # raw 16-bit mono 24 kHz PCM
+    play(pcm)
+```
+
+```js
+for await (const pcm of sv.streamDirect("Your order is ready.", { voice: "ph_zoey" })) play(pcm);
 ```
 
 Errors are `SpeakvoraError` with `status`, `code` and a plain-language `fix`. More runnable files are in [`examples/`](examples).
@@ -83,13 +96,9 @@ Remote streamable-HTTP server: `https://speakvora.com/api/mcp`, header `x-api-ke
 claude mcp add --transport http speakvora https://speakvora.com/api/mcp --header "x-api-key: YOUR_KEY"
 ```
 
-## Pricing (list prices, USD)
+## Pricing and speed
 
-Catalog voices $3 per 1M characters; own voice $6 per 1M; speech to text $0.0015 per minute; agents $10 per 1,000 turns (front-desk agents $12). Free: 100,000 characters that play stored library phrases (no card), 60 minutes of transcription, 200 agent turns. New text needs a card; the $10 monthly minimum includes 3.3M characters. No subscription. Current numbers: https://speakvora.com/pricing
-
-## Speed (measured 2026-10-09; method at https://speakvora.com/performance)
-
-A new sentence on a paid account: about 0.37 s (short), 0.48 s (medium), 0.80 s (long). A stored sentence: about 0.14 s. Free accounts use the standard lane: a few seconds. We are **not** the fastest: larger streaming providers state lower time to first audio (comparison with sources: https://speakvora.com/compare/tts-speed-and-price).
+Current prices: https://speakvora.com/pricing. Measured speeds and method: https://speakvora.com/performance.
 
 ## Limits
 

@@ -1,54 +1,234 @@
 # Speakvora
 
-> Text to speech, speech to text and voice-agent APIs, a checked phrase library, and one-time offline voice packs. Catalog voices cost $3 per million characters.
+Last verified: 2026-12-07 (prices, voice counts and limits checked against the site source and API).
+
+> Voice agents for businesses, sold as pay-once industry workflows (audio from $14; with the agent from $214, never more than $399, per location, first year of support and upgrades included, then $99 a year if you want them): checked, ready-made voice lines plus an open-source agent and a dashboard that run on your own computer and answer texts and calls, confirm bookings, remind customers and hand a person over. Also text to speech and speech to text APIs (catalog voices $3 per million characters).
+
 
 Base URL: https://speakvora.com/api/v1  ·  Auth: header x-api-key  ·  Docs: https://speakvora.com/docs  ·  OpenAPI: https://speakvora.com/docs/openapi.yaml  ·  MCP: https://speakvora.com/api/mcp
-Status as of 2026-10-10: open; billing is live; prices are list prices.
+Status as of 2026-12-07: open; billing is live; prices are list prices.
+
+## Industry pages (57 industries, each with its own page: what the agent does, prices, sample phrases)
+- [AI front desk by industry](https://speakvora.com/ai-front-desk-by-industry): pick your business; paid once per location
+- [Voices](https://speakvora.com/voices): the English stock voices with sample greetings and transcripts (156 English stock voices, 177 live voices in 14 languages)
+- [Speed and how it sounds natural](https://speakvora.com/performance): our own first-audio measurements (Phonon 44 / 66 ms, Pocket 90 / 141 ms median / 95th percentile, client in AWS us-east-1, 2026-11-21)
+- [AI call answering for taxi and airport parking](https://speakvora.com/industries/airport-parking-taxi): Answers pickup, shuttle and parking calls from your own facts, texts riders when the driver is on the way, and passes lost items to a person. Pay once.
+- [AI customer service for Amazon sellers, pay once](https://speakvora.com/industries/amazon-marketplace-sellers): Texts buyers that a label was made or tracking is ready, and points marketplace questions back to the platform. Local agent, pay once, no monthly fee.
+- [AI appointment scheduling assistant, pay once](https://speakvora.com/industries/appointments-scheduling): Answers booking calls, confirms and reminds, and texts when a slot is cancelled. A local agent for any business that lives by its calendar. Pay once.
+- [Offline voice prompts for apps and devices, pay once](https://speakvora.com/industries/apps-and-devices): Ready-made voice prompts, confirmations and error messages for apps, kiosks and gadgets that keep playing offline. Pay once per location, no per-play fee.
+- [Auto repair shop phone greetings and voice phrases](https://speakvora.com/industries/automotive): Ready-made phone greetings, hold messages and voice phrases for garages and auto shops, plus the agent that plays them. Pay once, plays offline.
+- [AI phone assistant for food trucks and bars, pay once](https://speakvora.com/industries/bars-food-trucks): Texts where the truck is today, says when an item has sold out and reminds guests photo ID is checked. For trucks, bars and breweries. Pay once, local agent.
+- [Salon, spa and gym phone greetings and voice phrases](https://speakvora.com/industries/beauty-fitness): Ready-made greetings, booking confirmations and class messages for salons, spas and gyms, spoken in natural voices. Pay once, works offline.
+- [AI assistant for billing and payment reminders](https://speakvora.com/industries/billing-payments): Sends gentle payment-due, failed-payment and refund texts with no amounts in them, and warns customers about scams. A local agent. Pay once, no monthly fee.
+- [AI support agent for dating apps, pay once](https://speakvora.com/industries/dating-social-apps): Safely handles account recovery and subscription questions by text, and sends safety reports to a person at once. For app support teams. Pay once.
+- [AI customer support for dropshipping stores, pay once](https://speakvora.com/industries/dropshipping-ecommerce): Tells shoppers when an order left the warehouse, says sorry for supplier delays and answers where-is-my-order calls. Local agent for online stores. Pay once.
+- [AI support line for EV charging stations, pay once](https://speakvora.com/industries/ev-charging): Answers charger-not-working calls, texts when a session ends or a charger is out of service, and sends hazards to a person. Pay once, local agent.
+- [AI box office phone assistant, pay once](https://speakvora.com/industries/events-ticketing-cinema): Confirms ticket purchases, texts showtime changes and cancellations with refund steps, and sends venue incidents to a person. Local agent, pay once.
+- [AI message taking service for small business](https://speakvora.com/industries/everyday): Takes a message, confirms it was passed on, promises a callback and texts directions. The simplest local agent for a small shop. Pay once, no monthly fee.
+- [AI phone assistant for boutiques and gift shops](https://speakvora.com/industries/fashion-gifts-hobby-stores): Handles gift-wrap requests, size exchanges, pre-order arrivals and workshop reminders by text and phone for specialty shops. Local agent, pay once.
+- [AI phone assistant for furniture stores, pay once](https://speakvora.com/industries/furniture-home-goods): Texts delivery windows, tells customers the truck is on the way and handles damage reports kindly. A local agent for furniture and bedding stores. Pay once.
+- [AI booking assistant for gaming centers, pay once](https://speakvora.com/industries/gaming-entertainment): Answers session booking questions, confirms sessions, reminds players about tomorrow's tournament and sends safeguarding concerns to a person. Pay once.
+- [AI phone answering for local government offices](https://speakvora.com/industries/government-utilities): Tells residents a service is restored, that a permit has an update or that a bill is ready, with no case detail by text. Hazards go to emergency numbers first.
+- [Talking directions for visitors and wayfinding](https://speakvora.com/industries/guidance-wayfinding): Ready-made spoken directions and opening times for lobbies, campuses and kiosks, with accessible-route questions passed to a person. Pay once, plays offline.
+- [Clinic phone greetings and voice phrases, pay once](https://speakvora.com/industries/healthcare): Ready-made greetings, reminders and hold messages for clinics, dental offices and practices: hours, directions and appointments only. Pay once, plays offline.
+- [Home service phone greetings and voice phrases](https://speakvora.com/industries/home-services): Ready-made greetings, estimate texts and on-the-way messages for plumbers, electricians, cleaners and property services. Pay once, plays offline.
+- [Hotel phone greetings and voice phrases, pay once](https://speakvora.com/industries/hotels-travel): Ready-made greetings, arrival details and checkout messages for hotels and guesthouses, spoken in natural voices. Pay once, plays offline.
+- [AI phone support for IT help desks, pay once](https://speakvora.com/industries/it-saas-support): Asks for more information on tickets, texts status page updates, warns about maintenance and never asks for passwords. A local agent for support teams.
+- [AI phone menu for small business, pay once](https://speakvora.com/industries/ivr-phone-menus): A keypad phone menu you edit yourself, with callbacks instead of waiting, after-hours messages and polite wrong-number handling. Pay once, local agent.
+- [AI phone line for bail bond offices, pay once](https://speakvora.com/industries/jail-corrections-bail): Answers visiting hours, confirms deposits without amounts and tells families how to arrange property pickup. Refuses legal advice politely. Pay once.
+- [Voice prompts for self-service kiosks, pay once](https://speakvora.com/industries/kiosks-self-service): Ready-made voice prompts for kiosks and self-checkout: out-of-order notices, receipts by text and payment-problem hand-off. Plays offline. Pay once.
+- [Dry cleaner phone greetings and voice phrases](https://speakvora.com/industries/laundry-dry-cleaning): Ready-made greetings, order-ready messages and pickup reminders for laundries and dry cleaners, spoken in natural voices. Pay once, plays offline.
+- [AI assistant for loan servicing and collections calls](https://speakvora.com/industries/lending-collections): Sends payment-plan reminders with the required notice and no amount, honours stop-contact requests and passes disputes to a person. Local agent, pay once.
+- [AI visitor information line for museums, pay once](https://speakvora.com/industries/library-museum-tourism): Answers opening-hours questions, confirms tours, reminds borrowers an item is due and tells visitors an exhibit is closed. Pay once, local agent.
+- [AI phone answering for moving companies, pay once](https://speakvora.com/industries/moving-storage): Answers moving-quote questions, confirms bookings, tells customers a crew is late and that a storage unit is ready. Damage claims go to a person. Pay once.
+- [AI phone support for courier companies, pay once](https://speakvora.com/industries/postal-courier-delivery): Answers where-is-my-parcel calls, texts when a parcel is out for delivery or a delivery was missed, and passes lost or damaged parcels to a person. Pay once.
+- [AI phone assistant for recruiting agencies, pay once](https://speakvora.com/industries/recruiting-hr): Answers how to apply, confirms applications and interviews, asks for onboarding documents and sends workplace concerns to a person privately. Pay once.
+- [Restaurant phone greetings and voice phrases](https://speakvora.com/industries/restaurants-food): Ready-made greetings, waitlist texts and table-ready messages for restaurants, in natural voices. Pay once, plays offline, with a free sample.
+- [Retail store phone greetings and voice phrases](https://speakvora.com/industries/retail-shopping): Ready-made greetings, order-ready and back-in-stock messages for shops, in natural voices. Pay once, plays offline, with a free sample.
+- [AI assistant for returns and refunds calls, pay once](https://speakvora.com/industries/returns-refunds): Texts return labels, tells customers a return is on its way, explains refund timing without promises and warns when the window is ending. Pay once.
+- [AI dispatch phone assistant for ride services](https://speakvora.com/industries/ride-hailing-transit): Takes ride requests, texts that the driver is arriving, confirms cancellations and passes lost items and incidents to a person. Local agent, pay once.
+- [Voice support for smart home devices, pay once](https://speakvora.com/industries/smart-home): Asks which device and what the app shows, says an update is done, answers warranty questions and sends smoke or security alerts to a person. Pay once.
+- [AI phone assistant for print shops and photo studios](https://speakvora.com/industries/studios-print-coworking): Tells customers a print proof or job is ready, confirms desk and room bookings with access details and asks for better artwork. Pay once, local agent.
+- [Warehouse voice prompts and dock check-in, pay once](https://speakvora.com/industries/warehouse-voice): Ready-made voice prompts for warehouse work, plus dock-appointment confirmations, driver check-in texts and pick-shortage alerts for your team. Pay once.
+- [AI support phone line for web hosting companies](https://speakvora.com/industries/website-hosting-internet): Acknowledges a site-down report with the status page link, warns when a certificate or domain is expiring and sends security reports to a person. Pay once.
+- [AI assistant for wedding venues and planners](https://speakvora.com/industries/wedding-event-planning): Answers venue availability questions, confirms tastings, thanks clients for deposits and reminds them the final guest count is due. Local agent, pay once.
 
 ## What it is
-Speakvora sells three things: (1) a speech API (text to speech, speech to text, your own cloned voice), (2) one-time offline voice packs of checked phrases that play with no per-play fee, and (3) front-desk voice agents that book, move and cancel appointments, take messages, check order or prescription status through the customer's own endpoint, and email confirmations.
+Speakvora sells two things: (1) a speech API (text to speech, speech to text, your own cloned voice), and (2) pay-once offline industry agents (audio only $14 up to $199, or audio plus the agent $214 to $399 with the first 12 months of support and upgrades included and an optional $99 a year after that): approved recorded lines in 13 languages plus an open-source agent that the buyer configures and runs on their own machine (with no per-turn charge from Speakvora; it queues its sends when the internet drops, and a local dashboard lets a non-developer connect Slack, Teams, Google and their own apps and approve or decline each task).
 
 ## Prices (list, USD, re-checked monthly against nine providers' official pages: Amazon Polly, Google Cloud, OpenAI, Deepgram, ElevenLabs, Cartesia, Fish Audio, Inworld, Rime)
-- Catalog voices $3 per 1M characters (the lowest list price of the nine we compared); own voice $6 per 1M; speech to text $0.0015 per minute.
-- Agents $10 per 1,000 turns; front-desk agents $12 per 1,000 turns.
-- Free allowance: 100,000 characters that play stored library phrases (no card), 60 minutes of transcription, 200 agent turns. New text needs a card; the $10 monthly minimum includes 3.3M characters.
-- No subscription. Offline packs are a one-time purchase, $24 to $199.
+- Catalog voices $3 per 1M characters (lower than Amazon Polly, Google, OpenAI, Deepgram, ElevenLabs, Cartesia, Fish Audio, Inworld and Rime; DeepInfra lists $0.99 and $1.00 per 1M, Lemonfox about $2.50); own voice $3 per 1M; speech to text $0.0015 per minute.
+- Free allowance: 100,000 free credits every month for the voice API (1 credit = 1 character of speech, renewing on the 1st) with just an account: no credit card needed, new text included. Free accounts use the fast voices: Phonon starts speaking in about 44 ms, and Pocket voices are included. Other voices need a paid account. The free 100,000 characters a month cover every voice, your own cloned voice included, with no card; after them it is $3 per 1M characters. 60 minutes of speech to text free every month. After the allowance you add a card; pay as you go, no monthly minimum.
+- Build my agent (custom agent, for an industry or business not in the catalog): describe the business, edit the suggested lines, pick a voice, send the request and pay; ready within 72 hours of payment. Price by number of lines: under 500 lines $199, 500 to 999 lines $214, 1,000 to 2,499 lines $249, 2,500 or more $299, paid once per location, after you send the request. It is ready within 72 hours of payment and includes the local agent, the dashboard, ready-made workflows and the first 12 months of updates and support, with your own lines and your chosen voice. Page: https://speakvora.com/packs#build-my-bundle
+- Stock voices: 156 English voices (Phonon by Gradium, Apache-2.0; Pocket TTS by Kyutai, CC BY 4.0), ten sample phrases each, at https://speakvora.com/voices, standard $3 per 1M characters. In total 177 live voices in 14 languages.
+- No subscription. Offline packs are paid once per location: audio only $14 up to $199; audio plus the agent $214 to $399 (list price plus $200, never more than $399) with the first 12 months of support and upgrades included, then an optional flat $99 a year per location. What you download and install keeps working for ever with no remote shutdown. Upgrading audio only to your own agent costs the difference.
 
 ## Languages
-- Live text to speech: English (en), Spanish (es), French (fr), Hindi (hi) preview, Italian (it), Japanese (ja), Portuguese (pt), Chinese (zh).
-- Phrases in the checked library per language: English 7,730, Spanish 9,190, French 7,948, Hindi 19, Italian 1,556, Japanese 5,975, Portuguese 7,924, Chinese 6,013.
+- Live text to speech: 14 languages live: English (en), Arabic (ar), Danish (da), German (de), Spanish (es), Finnish (fi), French (fr), Hindi (hi), Italian (it), Japanese (ja), Korean (ko), Portuguese (pt), Swedish (sv), Chinese (zh).
+- Offline agents: 13 languages.
+- Phrases in the checked library per language: English 7,730, Arabic 2,260, Danish 395, German 965, Spanish 12,547, Finnish 2,080, French 13,203, Hindi 10,666, Italian 10,442, Japanese 11,198, Korean 827, Portuguese 13,113, Swedish 83, Chinese 6,013.
 - Non-English clips carry native_review_pending until reviewed.
 
 ## Offline voice packs
-- 253 offline voice packs (en: 50, es: 37, fr: 21, hi: 48, ja: 46, pt: 32, zh: 19), one-time $24 to $199 each.
-- A pack is ready-generated M4A recordings plus manifest.json, phrases.csv and LICENSE.txt. Play inside your own apps, devices and services, offline, commercial use included. You may not resell or redistribute the files or use them to train speech models.
+- 1211 offline voice packs (ar: 18, de: 8, en: 406, es: 116, fi: 11, fr: 58, hi: 116, it: 116, ja: 116, ko: 3, pt: 116, ru: 11, zh: 116), paid once per location: audio only $14 up to $199, with the agent $214 to $399.
+- A pack is ready-generated MP3 recordings plus manifest.json, phrases.csv and LICENSE.txt. Play inside your own apps, devices and services, offline, commercial use included. You may not resell or redistribute the files or use them to train speech models.
 
-## Speed (measured 2026-10-09, same code and server type as production; method at /performance)
-- New sentence on a paid account through the API: about 0.37 s (short), 0.48 s (medium), 0.80 s (long).
-- Stored sentence: about 0.14 s. Offline pack audio: instant, no generation.
-- First audio at the server inside the same cloud region: about 126 ms for a short sentence (82 ms on a larger GPU); 0.54 s to the first audio sentence over our WebSocket from a home connection.
-- Free accounts use the standard lane: a few seconds for a new sentence.
-- Competitor first-audio figures (vendor-stated and independently measured) are on /compare/tts-speed-and-price with sources.
+## Speed (measured 2026-11-21 with the Coval TTS leaderboard method; ranked table at /performance)
+- Time to first audible sound, median / 95th percentile: Phonon voices 44 ms / 66 ms, Pocket voices 90 ms / 141 ms. Measured on 21 November 2026 from one client in AWS us-east-1, one request at a time, Speakvora streamed from our Mac mini over the public internet, Coval's method as we read it. Price $3 per 1M characters.
+- Amazon Polly measured the same way: Standard 43 ms / 85 ms ($4 per 1M), Neural 144 ms / 157 ms ($16 per 1M). Ranked against the Coval leaderboard models, Speakvora Phonon is 3rd of 37 by first audio.
+- Stored library sentence and offline pack audio: no generation delay. Streaming also works on free accounts (100,000 characters free, no card). The 44 ms figure is for catalog Phonon voices. We have not published a time to first audio for new lines in your own cloned voice yet; the first own-voice request after the voice server has been idle can take a minute while it starts. No latency guarantee.
+- Pages: https://speakvora.com/performance, https://speakvora.com/amazon-polly-vs-speakvora-speed-test, https://speakvora.com/fastest-text-to-speech-api, https://speakvora.com/cheapest-text-to-speech-api, https://speakvora.com/compare/amazon-polly
 
 ## Integrations
-- Node: npm install https://speakvora.com/sdk/speakvora-0.3.0.tgz   ·   Python: pip install https://speakvora.com/sdk/speakvora-0.3.0.tar.gz   (not on the public npm or PyPI registries yet)
+- Node: npm install speakvora (npm)   ·   Python: pip install speakvora (PyPI)   (both on the public registries; tarballs also at https://speakvora.com/sdk/)
 - MCP server (Claude, Cursor): https://speakvora.com/api/mcp with tools speak, list_voices, search_phrases; needs an API key to run.
 - OpenAPI: https://speakvora.com/docs/openapi.yaml
 
-## Voice agents
-- Tools: appointment booking, cancel and reschedule, find a booking by phone number, take messages, status lookups through the customer's endpoint, email confirmation, deposit payment links (Stripe), optional calendar feeds.
-- The agent says it is an automated assistant. It gathers and passes on information; it cannot change a customer's systems, refund or charge anyone.
-- Phone: the owner connects their own Twilio or Telnyx account; calls work with Twilio. Texting needs US carrier registration and is not generally available yet.
-
-## Honest limits
-- Not the fastest: the big streaming providers state lower time to first audio than our 0.54 s over WebSocket from a home connection (see /compare/tts-speed-and-price).
-- Voices are AI-generated, not human recordings.
-- A brand-new sentence takes about 0.4 to 0.8 seconds on a paid account and a few seconds on a free account; stored sentences take about 0.14 seconds.
-- Non-English clips are marked native_review_pending until a native speaker has reviewed them; Hindi is a preview.
-- No HIPAA or BAA claim. Voice agents are for information, booking and messages, not medical, legal or emergency advice.
-- Phone calls for agents run through the customer's Twilio account or ours; texting needs US carrier registration and is not generally available yet.
-- We have no published customer case studies yet.
+## The agent and dashboard in the agent
+- Every audio + agent includes an open-source agent (MIT, standard-library Python) that the buyer sets up and runs on their own machine. It follows configured workflows, replies from the recorded lines, and has no per-turn or per-minute charge from Speakvora. It is not a free-talking assistant.
+- Connections that need no Twilio account: texts through the buyer's own Android phone and SIM, Telegram bots, WhatsApp through Meta, and calls on an existing SIP phone system. Limits: Android only, WhatsApp and Telegram are text only, no outbound calls over the phone-system connection. Guide: https://speakvora.com/guides/connect-your-own-phone-telegram-whatsapp
+- It works offline: the recordings play with no connection; texts, calls, Slack and Teams posts, email and webhooks queue when the internet drops and go out in order when it returns. Anything that may or may not have arrived is held for your review, not sent again by itself.
+- A dashboard ships with it and runs locally in the browser, with no developer needed: Home shows each task as a card to approve, decline or automate; Connect sets up the buyer's own Android phone for texts (free SMS Gateway app), Telegram, WhatsApp (Meta Cloud API), the buyer's office phone system for calls (SIP extension, tested with Asterisk), Twilio, Slack, Microsoft Teams, Google or Outlook calendar, email, the buyer's own AI key and any app by API key or webhook (+ Add), and every connection has a Full Guide button with complete steps; Library lets the buyer ask Speakvora for missing phrases if they agree. Guide: https://speakvora.com/guides/the-bundle-dashboard
+- Commercial licence for several business locations: each location needs its own licence and runs its own agent; a Locations menu in the dashboard (enabled by an offline-verified licence code) switches between them. Guide: https://speakvora.com/guides/run-several-business-locations
+- Optional reasoning uses the buyer's own AI key (OpenAI-compatible, Anthropic or a local model). The model only proposes; a person approves. Speakvora charges nothing for it.
+- The first 12 months of support and upgrades are included per business location in the agent; afterwards everything downloaded keeps working for ever and support and upgrades after that are an optional support plan at a flat $99 a year, never automatic; buyers can pin or choose any version. Source: github.com/eyeguide-dev/speakvora-pack-agent
 
 ## Contact
-- support@eyeguide.ai
+- support@speakvora.com (about: https://speakvora.com/about; contact: https://speakvora.com/contact; dated facts: https://speakvora.com/facts)
 - Terms, privacy and text-message terms: https://speakvora.com/legal
+
+## AI texting agent without a paid number (updated 2026-11-22)
+If you search for the "cheapest" AI texting agent, there are three routes with no monthly fee from us: your own Android phone with a free SMS gateway app, WhatsApp or Telegram, or a Twilio-class number you pay a carrier for. Speakvora adds a ready-made agent for $214 to $399 once per business location (first 12 months of support and upgrades included; the optional support plan after that is $99 a year), with no per-text fee. The phone and the computer running the agent must stay on, carrier terms apply, and it is SMS only (no RCS).
+- Article with comparison table, steps, FAQ and dated sources: https://speakvora.com/ai-texting-agent-free
+- Android without Twilio, step by step: https://speakvora.com/answer-texts-on-android-without-twilio
+- SignalWire: https://speakvora.com/signalwire-ai-agent  ·  Telnyx: https://speakvora.com/telnyx-ai-agent  ·  Keep your number and forward calls: https://speakvora.com/keep-your-number-forward-calls-ai-agent
+- Status: SignalWire and Telnyx are tested for calls, texts, speech input and Connect-tab setup; live-audio streaming calls and AI conversation are Twilio-only today; US texting from a Telnyx or SignalWire local number needs 10DLC registration.
+
+## Common questions
+### What is the cheapest text to speech API for a small business?
+Speakvora lists catalog voices at $3 per million characters and your own cloned voice at $3, lower than Amazon Polly Standard ($4), Neural ($16) and ElevenLabs (about $40 on the fastest model), but not the lowest we found: DeepInfra lists Kokoro-82M at $0.99 and Chatterbox Turbo at $1.00 per million characters, and Lemonfox works out at about $2.50 if its included 2 million characters are used (read 22 November 2026). 100,000 free credits every month for the voice API (1 credit = 1 character of speech, renewing on the 1st) with just an account: no credit card needed, new text included. Free accounts use the fast voices: Phonon starts speaking in about 44 ms, and Pocket voices are included. Other voices need a paid account. The free 100,000 characters a month cover every voice, your own cloned voice included, with no card; after them it is $3 per 1M characters. 60 minutes of speech to text free every month. Prices were read from each provider's pricing page on 22 November 2026 (Google Cloud: 8 October 2026).
+
+### Is there an offline voice agent for a restaurant phone?
+Speakvora's restaurant agent is recorded phrases plus an open-source agent that runs on your own computer, answers texts and calls, confirms and reminds bookings (with its booking book and the optional live conversation on, it can also take and change table reservations; it does not take orders or payments), and keeps playing recordings if the internet drops. You pay once per location: audio only $14 to $199, with the agent $214 to $399, first year of support included.
+
+### How much does an AI receptionist cost, and is there one without a monthly fee?
+Most AI receptionists charge monthly or per minute. Speakvora charges once per location, $214 to $399 with the agent, then an optional support plan at $99 a year per location for support and upgrades. You pay your own phone provider for calls and texts; Speakvora charges nothing per call.
+
+### Is there a free text to speech API?
+Yes. Every account gets 100,000 characters of speech free, new text included, no card, and 60 minutes of speech to text free every month (both renew on the 1st, UTC). The free server speaks Phonon voices with first audio in about 44 ms, and streaming works on the free tier. After that it is $3 per million characters, no monthly minimum.
+
+### How many voices does Speakvora have, and can I hear them?
+177 live voices in 14 languages, including 156 English stock voices (Phonon by Gradium, Apache-2.0, and Pocket TTS by Kyutai, CC BY 4.0) that each say ten sample phrases at speakvora.com/voices, at the standard $3 per million characters. Voices are AI-generated.
+
+### How fast is Speakvora text to speech?
+In a test on 21 November 2026 using the Coval method, with the client in AWS us-east-1 and every service over the public internet, Speakvora's Phonon voices reached first audio in 44 ms median (66 ms at the 95th percentile), 3rd of 37 models, level with Amazon Polly Standard (43 ms) and about three times faster than Polly Neural (144 ms) and Polly Generative (186 ms); method and every score at speakvora.com/performance. Streaming also works on free accounts (100,000 characters free, no card). These are our own measurements.
+
+### Can I get an agent for an industry that is not listed?
+Yes. Build my agent in the dashboard: describe your business, edit the suggested lines, pick a voice and send the request, then pay; it is ready within 72 hours of payment. Price by number of lines: under 500 lines $199, 500 to 999 lines $214, 1,000 to 2,499 lines $249, 2,500 or more $299, paid once per location, after you send the request. It is ready within 72 hours of payment and includes the local agent, the dashboard, ready-made workflows and the first 12 months of updates and support, with your own lines and your chosen voice.
+
+### Can an AI voice agent run on my own computer without Twilio?
+Yes. The Speakvora agent connects to your own Android phone for texts, Telegram, WhatsApp (Meta Cloud API) or a SIP office phone system for calls, and works with Twilio if you prefer. Limits: no outbound calls over the phone-system link, and WhatsApp and Telegram are text only.
+
+### What is an alternative to Vapi or Retell AI that does not charge per minute?
+Speakvora is a pay-once alternative: $214 to $399 per location, nothing per call from Speakvora, runs on your own computer. Vapi and Retell are developer platforms billed per minute and can hold more complex custom logic; Speakvora's agent follows configured workflows and is not a free-talking assistant.
+
+### Does Speakvora work in Spanish, Hindi, Japanese and other languages?
+Live text to speech covers 14 languages (English, Arabic, Danish, German, Spanish, Finnish, French, Hindi, Italian, Japanese, Korean, Portuguese, Swedish, Chinese) at the same $3 per million price; industry agents exist in 13 languages. Non-English clips are marked native-review-pending until reviewed; Hindi is a preview.
+
+
+## Pack hubs by language (listings per language)
+- [English](https://speakvora.com/offline-voice-packs/english): 406 listings
+- [Arabic](https://speakvora.com/offline-voice-packs/arabic): 18 listings
+- [French](https://speakvora.com/offline-voice-packs/french): 58 listings
+- [Hindi](https://speakvora.com/offline-voice-packs/hindi): 116 listings
+- [Italian](https://speakvora.com/offline-voice-packs/italian): 116 listings
+- [Japanese](https://speakvora.com/offline-voice-packs/japanese): 116 listings
+- [Mandarin Chinese](https://speakvora.com/offline-voice-packs/mandarin-chinese): 116 listings
+- [Portuguese](https://speakvora.com/offline-voice-packs/portuguese): 116 listings
+- [Spanish](https://speakvora.com/offline-voice-packs/spanish): 116 listings
+
+## Pages
+- [AI receptionist for barbershops: texts, booking confirmations, reminders, chair-ready texts; paid once](https://speakvora.com/ai-receptionist-for-barbershops)
+- [AI receptionist for restaurants: answers calls and texts, reservation confirmations, table-ready and order updates; paid once](https://speakvora.com/ai-receptionist-for-restaurants)
+- [AI receptionist for clinics: appointment confirmations, reminders, no-show follow-up; no HIPAA claim; paid once](https://speakvora.com/ai-receptionist-for-clinics)
+- [AI receptionist for vet clinics: pet visit booking, vaccination and boarding texts, pickup-ready messages, emergency-vet instruction; veterinary clinics and pet care agent; paid once](https://speakvora.com/ai-receptionist-for-vet-clinics)
+- [AI receptionist for auto repair shops: appointments, status texts, car-ready texts; paid once](https://speakvora.com/ai-receptionist-for-auto-repair-shops)
+- [AI receptionist for salons and spas: texts, booking confirmations, reminders, no-show follow-up; paid once](https://speakvora.com/ai-receptionist-for-salons)
+- [AI answering service you pay for once: answers calls and texts, confirms bookings, alerts your team](https://speakvora.com/ai-answering-service-pay-once)
+- [Industry agents and every workflow they run: answer calls and texts, book appointments, order updates, hand off to your team, file Jira tickets, update Confluence, alert Slack and Teams (pay once from $214)](https://speakvora.com/workflows)
+- [Bug desk: a customer bug report becomes a Jira ticket, a Confluence known-issues update and a Slack alert, with recent GitHub or GitLab changes; practice mode first and you approve the close](https://speakvora.com/bug-desk)
+- [AI bug desk guide: how a bug is followed from the first report to the fix, with real screenshots and FAQ](https://speakvora.com/guides/ai-bug-desk)
+- [Voice API: every voice and language, 100,000 free credits, no card, then $3 per million characters](https://speakvora.com/voice-api)
+- [AI front desk for small business: answers calls and texts, books appointments](https://speakvora.com/ai-front-desk-for-small-business)
+- [AI voice agent for live calls: interruptions, mid-booking changes, human hand-off](https://speakvora.com/ai-voice-agent-interruptions-and-human-handoff)
+- [Everything the Speakvora AI agent does](https://speakvora.com/ai-agent-features)
+- [AI voice agent for deaf, hard-of-hearing and stuttering callers](https://speakvora.com/ai-voice-agent-for-deaf-and-stuttering-callers)
+- [Customer order tracking link by text](https://speakvora.com/customer-order-tracking-link-by-text)
+- [Text promotions to customers who opted in](https://speakvora.com/text-promotions-to-opted-in-customers)
+- [Make your AI voice agent smarter](https://speakvora.com/make-your-ai-agent-smarter)
+- [Speakvora course: free YouTube tutorials, chapter 0 is public](https://speakvora.com/course)
+- [Why choose Speakvora: pay once, no per-call fees](https://speakvora.com/why-speakvora)
+- [How much does an AI receptionist cost?](https://speakvora.com/how-much-does-an-ai-receptionist-cost)
+- [Pay-once alternatives to AI receptionists and per-minute voice agents](https://speakvora.com/ai-receptionist-alternatives)
+- [Vapi alternative: pay once](https://speakvora.com/vapi-alternative-pay-once)
+- [Retell AI alternative: pay once](https://speakvora.com/retell-ai-alternative-pay-once)
+- [Synthflow alternative: pay once](https://speakvora.com/synthflow-alternative-pay-once)
+- [Goodcall alternative: pay once](https://speakvora.com/goodcall-alternative-pay-once)
+- [EchoRoute alternative: pay once](https://speakvora.com/echoroute-alternative-pay-once)
+- [Newo.ai alternative: pay once](https://speakvora.com/newo-ai-alternative-pay-once)
+- [Squirrels AI alternative: pay once](https://speakvora.com/squirrels-ai-alternative-pay-once)
+- [Smith.ai alternative: pay once](https://speakvora.com/smith-ai-alternative-pay-once)
+- [Ruby Receptionists alternative: pay once](https://speakvora.com/ruby-receptionists-alternative-pay-once)
+- [My AI Front Desk alternative: pay once](https://speakvora.com/my-ai-front-desk-alternative-pay-once)
+- [Text to speech](https://speakvora.com/text-to-speech)
+- [Your own voice](https://speakvora.com/voice-cloning)
+- [Speech to text](https://speakvora.com/speech-to-text)
+- [Pricing](https://speakvora.com/pricing)
+- [Connect your own phone, Telegram, WhatsApp or office phone system](https://speakvora.com/guides/connect-your-own-phone-telegram-whatsapp)
+- [A Twilio alternative for small business texts and calls](https://speakvora.com/guides/twilio-alternative-for-small-business-texting-and-calls)
+- [Text customers from your Android phone](https://speakvora.com/guides/text-customers-from-your-android-phone-with-automatic-replies)
+- [Telegram bot for small business](https://speakvora.com/guides/telegram-bot-for-small-business-that-answers-customers)
+- [WhatsApp auto-reply without Twilio](https://speakvora.com/guides/whatsapp-auto-reply-for-small-business-without-twilio)
+- [Answer calls on your existing phone system](https://speakvora.com/guides/ai-agent-for-your-existing-office-phone-system-no-twilio)
+- [Compare providers](https://speakvora.com/compare)
+- [Speech to text API prices: from $0.0002 a minute; Speakvora $0.0015, 60 minutes free every month](https://speakvora.com/cheapest-speech-to-text-api)
+- [Speech to text API with a free tier and no credit card](https://speakvora.com/speech-to-text-api-no-credit-card)
+- [Whisper API alternative at a quarter of OpenAI's listed price](https://speakvora.com/whisper-api-alternative)
+- [Speech to text API quickstart in curl, Python and Node](https://speakvora.com/speech-to-text-api-quickstart)
+- [Voicemail and call recording transcription: monthly cost compared](https://speakvora.com/voicemail-and-call-transcription-api)
+- [Articles: why time to first byte lies about voice latency](https://speakvora.com/articles)
+- [Speed and price, sourced](https://speakvora.com/compare/tts-speed-and-price)
+- [Measured speeds](https://speakvora.com/performance)
+- [Speech API playground: hear a voice, watch a simulated business workflow, speak and hear the answer (no signup)](https://speakvora.com/playground)
+- [Multilingual pricing](https://speakvora.com/multilingual-text-to-speech-api-pricing)
+- [Text to speech MCP server](https://speakvora.com/text-to-speech-mcp-server)
+- [Offline voice packs for apps](https://speakvora.com/offline-voice-packs-for-apps)
+- [Free text to speech APIs compared](https://speakvora.com/free-text-to-speech-api)
+- [Text to speech API with no credit card](https://speakvora.com/text-to-speech-api-no-credit-card)
+- [Guides](https://speakvora.com/guides)
+- [FAQ](https://speakvora.com/faq)
+- [Docs](https://speakvora.com/docs)
+- [Agent dashboard](https://speakvora.com/guides/the-bundle-dashboard)
+- [Several business locations](https://speakvora.com/guides/run-several-business-locations)
+- [What an agent does](https://speakvora.com/offline-pack-agent)
+- [Let your AI answer texts and calls](https://speakvora.com/guides/let-your-ai-answer-texts-and-calls)
+- [How to run an AI texting agent for free: Android phone, WhatsApp, Telegram and phone forwarding, with real limits and dated carrier prices](https://speakvora.com/ai-texting-agent-free)
+- [Use SignalWire with your Speakvora agent: calls, texts and speech input tested; live-audio calls are Twilio-only](https://speakvora.com/signalwire-ai-agent)
+- [Use Telnyx with your Speakvora agent: calls, texts and speech input tested; US texting needs 10DLC registration](https://speakvora.com/telnyx-ai-agent)
+- [Keep your phone number and forward calls to your AI agent: calls only, texts do not follow](https://speakvora.com/keep-your-number-forward-calls-ai-agent)
+- [Answer texts on your own Android phone without Twilio: the four steps, what each part does, and the limits](https://speakvora.com/answer-texts-on-android-without-twilio)
+
+## Agent capabilities (each: steps, honest limits, FAQ; paid once per business location, from $214)
+- [Don't renew? Your AI receptionist keeps working: What happens after the first 12 months, and what the optional $99 a year really buys.](https://speakvora.com/what-if-i-dont-renew-ai-receptionist)
+- [AI receptionist that books into Google Calendar: Books, moves and cancels its own Google Calendar entries, checks for double booking, and reads bookings for reminders.](https://speakvora.com/ai-receptionist-google-calendar)
+- [Appointment reminder texts, no monthly fee: Reminders the day before, the morning of or hours before a booking, from your own calendar.](https://speakvora.com/appointment-reminders-by-text-no-monthly-fee)
+- [AI receptionist for Outlook calendar reminders: Appointment reminders by text from an Outlook or Microsoft 365 calendar, through its read-only link.](https://speakvora.com/ai-receptionist-outlook-calendar)
+- [AI answering service: calls when your PC is off: Forward calls to your business phone when the computer running the agent is off. Off by default; tested in 6 seconds.](https://speakvora.com/ai-answering-service-when-computer-is-off)
+- [Microsoft Teams alerts from your AI receptionist: Post alerts to a Teams channel and let your team reply by @mention. No Azure bot needed.](https://speakvora.com/ai-receptionist-microsoft-teams)
+- [STOP, quiet hours and limits in an AI receptionist: How consent, STOP, quiet hours, daily limits and the kill switch work. Plain explanation, not legal advice.](https://speakvora.com/ai-receptionist-sms-opt-out-quiet-hours)
+- [What your AI receptionist will never say: The fixed rules, industry blocked terms and hand-offs that decide what your agent will never say or do.](https://speakvora.com/ai-receptionist-guardrails-what-it-will-never-say)
+- [Train your AI receptionist on your own website: Add your menu, price list or website and the agent answers from it, and shows you what it could not answer.](https://speakvora.com/ai-receptionist-knowledge-base-from-your-website)
+- [Bring your own Claude or ChatGPT key: Connect your own Claude, ChatGPT or local model key. You pay your AI provider; the agent works without one.](https://speakvora.com/use-your-own-claude-or-chatgpt-key-ai-receptionist)
+
+## Offline packs that do things
+Every offline voice pack is audio plus a ready-made agent for one industry and language. It runs on the buyer's own server and connects, once, to their phone and text numbers (Twilio or any provider API), Slack or Teams, Google or Microsoft calendars, email, helpdesks and tools such as GitHub, GitLab, PagerDuty, Stripe and Shopify through webhooks and web APIs. One payment per pack and location, first 12 months of support and upgrades included with the agent, then an optional flat $99 a year, no per-turn or per-message fee from Speakvora; the buyer's own providers bill them for texts and calls. If the internet drops, the recordings keep playing and the agent queues texts, calls and posts, then sends them in order when it returns. Details: /offline-pack-agent
