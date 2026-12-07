@@ -1,113 +1,120 @@
 # Speakvora SDKs
 
-JavaScript and Python clients for [Speakvora](https://speakvora.com): text to speech, speech to text, voice agents, a checked phrase library and one-time offline voice packs.
-
-- Site and docs: https://speakvora.com · https://speakvora.com/docs · OpenAPI: https://speakvora.com/docs/openapi.yaml
-- Base URL: `https://speakvora.com/api` · Auth: header `x-api-key` (get a free key at https://speakvora.com/account)
-- Status: SDK version 0.7.0. On npm (`npm install speakvora`) and PyPI (`pip install speakvora`).
-
-## What Speakvora is
-
-1. **A speech API**: text to speech with catalog voices, your own cloned voice, delivery styles (English), and speech to text.
-2. **Offline voice packs**: ready-generated M4A recordings of checked phrases with a manifest, `phrases.csv` and `LICENSE.txt`. One-time purchase ($24 to $199), play offline in your own apps, devices and services, commercial use included. You may not resell or redistribute the files or use them to train speech models.
-3. **Front-desk voice agents**: built in the portal; they book, move and cancel appointments, take messages, look up order or prescription status through your own endpoint, and email confirmations.
-
-## Install
+Python and JavaScript clients for [Speakvora](https://speakvora.com): fast text to speech, speech to text, and offline voice packs.
 
 ```bash
-# Python (PyPI)
 pip install speakvora
-
-# Node (npm)
-npm install speakvora
-# or use this repo's js/ folder directly: copy js/index.js (single file, no dependencies, Node 18+ or any browser with fetch)
 ```
 
-## Quick start
+```bash
+npm install speakvora
+```
+
+Version 0.7.0. Python, or Node 18+ and any browser with `fetch`. Get a free key at https://speakvora.com/account.
+
+**Free every month, no card:** 100,000 characters of speech (new text included) and 60 minutes of speech to text.
+
+## Fastest speech
+
+Audio arrives as it is generated. For Phonon (`ph_`) and Pocket (`pk_`) voices the request goes in one call straight to the speech server, with the two-call route as a fallback.
+
+```python
+import os
+from speakvora import Speakvora
+
+sv = Speakvora(os.environ["SPEAKVORA_KEY"])
+for pcm in sv.stream_direct("Your order is ready.", voice="ph_zoey"):   # raw 16-bit mono 24 kHz PCM
+    play(pcm)                                                           # your audio output
+```
 
 ```js
 const { Speakvora } = require("speakvora");
-const sv = new Speakvora(process.env.SPEAKVORA_KEY);                    // keep keys on a server
-const clip = await sv.speak("Your order has shipped.", { voice: "ph_zoey", lang: "en" });   // { url, format, characters, ... }
-await sv.prepare(["Your table is ready."]);                              // get lines ready ahead of time, not billed
-const { text } = await sv.listen(fs.readFileSync("q.wav"), { format: "wav" });
-const turn = await sv.agent("ag_123", agentKey).turn({ session: "call-1", text: "What time do you close?" });
-```
 
-```python
-from speakvora import Speakvora
-sv = Speakvora(os.environ["SPEAKVORA_KEY"])
-clip = sv.speak("Your order has shipped.", voice="ph_zoey", lang="en")
-sv.save("Your order has shipped.", "out.mp3", voice="ph_zoey")   # speak and download the audio
-print(sv.listen(open("q.wav", "rb").read(), format="wav")["text"])
-```
-
-## Fastest first audio (0.7.0)
-
-For Phonon (`ph_`) and Pocket (`pk_`) voices these make one call straight to the speech server, and fall back to the two-call route if it cannot take the request.
-
-```python
-for pcm in sv.stream_direct("Your order is ready.", voice="ph_zoey"):   # raw 16-bit mono 24 kHz PCM
-    play(pcm)
-```
-
-```js
+const sv = new Speakvora(process.env.SPEAKVORA_KEY);
 for await (const pcm of sv.streamDirect("Your order is ready.", { voice: "ph_zoey" })) play(pcm);
 ```
 
-Errors are `SpeakvoraError` with `status`, `code` and a plain-language `fix`. More runnable files are in [`examples/`](examples).
+Keep your key on a server. Do not ship it in a web page or an app.
 
-## Methods (both SDKs)
+## A finished audio file
 
-| Area | JavaScript | Python | Endpoint |
-|---|---|---|---|
-| Speak | `speak(text, {voice, lang, style, fast, marks})` | `speak(text, voice, lang, style, fast, marks)` | `POST /v1/speak` |
-| Prepare lines | `prepare(texts, {voice, lang})` | `prepare(...)` | `POST /v1/prepare` |
-| Download audio | `audio(text, opts)`, `play(...)` (browser) | `save(text, path, **options)` | the returned `url` |
-| Speech to text | `listen(bytes, {format, language})` | `listen(...)` | `POST /v1/listen` |
-| Catalog | `voices()`, `languages()`, `search(q, {lang, limit})`, `libraryStats()` | `voices()`, `languages()`, `search()`, `library_stats()` | `GET /v1/voices`, `/v1/languages`, `/v1/search`, `/library/stats` |
-| Offline packs | `packs()`, `packDownload(id)` | `packs()`, `pack_download(id)` | `GET /v1/packs`, `/v1/packs/{id}/download` |
-| Agents | `agent(id, key).turn()`, `.sessions()`, `.interrupt()`, `.call({to})`, `.inbound()` | same, snake_case | `/v1/agents/{id}/turn`, `sessions`, `interrupt`, `call`, `inbound` |
-| Live streaming | `stream(wsUrl)` | `stream_speak()` (async) | WebSocket API in the docs |
-| Webhooks | `Speakvora.verifyWebhook(...)` | `speakvora.verify_webhook(secret, raw_body, headers)` | header `x-speakvora-signature` = HMAC-SHA256(secret, timestamp + "." + body); reject after 5 minutes |
+```python
+clip = sv.speak("Your order has shipped.", voice="ph_zoey")      # clip["url"], clip["format"]
+sv.save("Your order has shipped.", "out.m4a", voice="ph_zoey")   # speak and download
+```
 
-`marks: true` returns speech marks for live-generated text: exact sentence times and estimated word times.
+```js
+const clip = await sv.speak("Your order has shipped.", { voice: "ph_zoey" });   // clip.url
+const { data } = await sv.audio("Your order has shipped.", { voice: "ph_zoey" });
+```
+
+## Speech to text
+
+```python
+print(sv.listen(open("question.wav", "rb").read(), format="wav")["text"])
+```
+
+```js
+const { text } = await sv.listen(fs.readFileSync("question.wav"), { format: "wav" });
+```
 
 ## Voices and languages
 
-- Live text to speech: English, Spanish, French, Italian, Japanese, Portuguese, Chinese; Hindi is a preview. English accepts digits; every other language needs numbers written as words. Unresolved placeholders such as `(name)` are rejected: build the real sentence yourself.
-- Non-English library clips carry `native_review_pending` until a native speaker has reviewed them.
-- Custom voices (portal): English supported, French and German beta; Spanish, Hindi, Chinese and Japanese not offered. Delivery styles (happy, excited, sorry, calm, serious) are English only.
-- Catalog audio is served from public, unguessable URLs and may be reused for the same text. Do not send personal data through catalog voices.
+- Live voices in English, French, German, Spanish, Italian, Portuguese and Dutch. List them with `voices()`; `lang` must match the voice.
+- Your own cloned voice (`cv_...`), made in the console.
+- English accepts digits. In other languages, write numbers as words.
+- Placeholders such as `(name)` are rejected: send the finished sentence.
 
-## Voice agents: honest status
+## All methods
 
-- Turn-based API (typically 2 to 4 s with a custom voice) and a WebSocket stream.
-- Phone: the owner connects their own Twilio or Telnyx account; calls work with Twilio. `agent.call({to})` makes the agent phone a number (testing, five a day); `agent.inbound()` returns the web addresses to put on your own number.
-- Texting needs US carrier registration and is **not generally available yet**. Texts are sent only after the caller explicitly agrees.
-- The agent says it is an automated assistant. It gathers and passes on information; it cannot refund, charge, or change your systems.
-- Not for medical, legal or emergency advice. No HIPAA or BAA claim.
+| What | Python | JavaScript |
+|---|---|---|
+| Stream audio | `stream_direct()`, `speak_stream()` | `streamDirect()`, `speakStream()` |
+| Finished file | `speak()`, `save()` | `speak()`, `audio()`, `play()` (browser) |
+| Prepare lines ahead (not billed) | `prepare()` | `prepare()` |
+| Speech to text | `listen()` | `listen()` |
+| Voices and phrases | `voices()`, `languages()`, `search()`, `library_stats()` | `voices()`, `languages()`, `search()`, `libraryStats()` |
+| Offline packs | `packs()`, `pack_download()` | `packs()`, `packDownload()` |
+| Check a webhook | `verify_webhook()` | `Speakvora.verifyWebhook()` |
 
-## MCP server (Claude, Cursor, other clients)
+Errors are `SpeakvoraError`, with `status`, `code` and a plain-language `fix`.
 
-Remote streamable-HTTP server: `https://speakvora.com/api/mcp`, header `x-api-key`. Tools: `speak`, `list_voices`, `search_phrases`. Registry name: `io.github.eyeguide-dev/speakvora` ([`server.json`](server.json)).
+## Switching from another service
+
+Existing code for Amazon Polly, OpenAI or ElevenLabs text to speech can point at Speakvora. See [Polly](https://speakvora.com/switch-from-amazon-polly), [OpenAI](https://speakvora.com/switch-from-openai-tts) and [ElevenLabs](https://speakvora.com/switch-from-elevenlabs).
+
+## MCP server (Claude, Cursor and others)
 
 ```bash
 claude mcp add --transport http speakvora https://speakvora.com/api/mcp --header "x-api-key: YOUR_KEY"
 ```
 
-## Pricing and speed
+Tools: `speak`, `list_voices`, `search_phrases`. Registry name: `io.github.eyeguide-dev/speakvora` ([`server.json`](server.json)).
 
-Current prices: https://speakvora.com/pricing. Measured speeds and method: https://speakvora.com/performance.
+## Offline packs and industry agents
 
-## Limits
+Paid once, and what you download keeps working.
 
-Voices are AI-generated, not human recordings. Disclose automated voices where law or good practice requires. Safety-critical alerts must not depend on the network. Text is processed by DeepInfra; private audio is kept 75 days after last use. Terms and privacy: https://speakvora.com/legal
+- **Voice packs** ($14 to $199): recorded phrases with a manifest, `phrases.csv` and `LICENSE.txt`, to play offline in your own apps and devices. You may not resell the files or train speech models on them.
+- **Industry agents** ($214 to $399 per business location): answer calls and texts and run on your own computer. The first 12 months of support and upgrades are included.
+
+Browse them at https://speakvora.com/packs.
+
+## Prices
+
+Speech: $3 per million characters after the free allowance. Speech to text: $0.0015 per minute. No monthly fee and no minimum. Current prices: https://speakvora.com/pricing. Measured speeds and method: https://speakvora.com/performance.
+
+## Good to know
+
+- Voices are AI-generated. Tell people when they are hearing an automated voice where law or good practice requires it.
+- Catalog-voice audio is stored at public, hard-to-guess links and may be reused for the same text. Do not send personal data through catalog voices.
+- Safety-critical alerts must not depend on a network.
+- Terms and privacy: https://speakvora.com/legal
 
 ## For AI assistants
 
-[`docs/llms-full.txt`](docs/llms-full.txt) mirrors https://speakvora.com/llms-full.txt.
+[`docs/llms-full.txt`](docs/llms-full.txt) is a copy of https://speakvora.com/llms-full.txt.
 
 ## Contact and licence
 
-support@eyeguide.ai · MIT, see [LICENSE](LICENSE). The Speakvora service itself is proprietary; this repository contains only the client libraries and examples.
+support@speakvora.com. MIT licence, see [LICENSE](LICENSE). The Speakvora service itself is proprietary; this repository contains the client libraries and examples.
